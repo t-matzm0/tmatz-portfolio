@@ -1,5 +1,5 @@
 ---
-import { careerHistory } from "../data/career";
+import { careerOverview, careerYears } from "../data/careerOverview";
 ---
 
 <section id="career" class="py-24 px-6">
@@ -12,15 +12,14 @@ import { careerHistory } from "../data/career";
 
     <div class="space-y-12">
       {
-        careerHistory.map((entry) => (
+        careerOverview.map((entry) => (
           <div class="group relative pl-6 border-l border-black/10 hover:border-accent/40 transition-colors">
             <div class="absolute left-0 top-[5px] -translate-x-1/2 w-2 h-2 rounded-full bg-accent group-hover:scale-125 transition-transform" />
-            <p class="text-[10px] font-mono text-accent/70 tracking-widest mb-2">{entry.period}</p>
-            <h3 class="text-base md:text-lg font-semibold text-black/80 mb-1">
-              {entry.company}
+            <h3 class="text-base md:text-lg font-semibold text-black/80 mb-2">
+              {entry.label}
+              <span class="ml-2 text-xs font-mono font-normal text-accent/70 tracking-widest">約{careerYears(entry)}年</span>
             </h3>
-            <p class="text-xs text-black/40 mb-4 font-mono tracking-wider">{entry.role}</p>
-            <p class="text-sm text-black/60 leading-[1.95]">{entry.summary}</p>
+            <p class="text-sm text-black/60 leading-[1.95]">{entry.detail}</p>
           </div>
         ))
       }

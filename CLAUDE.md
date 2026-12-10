@@ -22,7 +22,7 @@ src/
   components/      - Header, Hero, About, Career, Skills, Projects, Blog, Contact, Footer, ThemeSwitcher
   content/blog/    - Markdown ブログ記事
   content.config.ts - Content Collections スキーマ定義
-  data/            - 経歴・スキル・プロジェクトのデータ
+  data/            - 経歴・スキル・プロジェクトのデータ（careerOverview.ts = トップの経歴要約、career.ts = フル版の会社別詳細）
   styles/          - グローバルCSS
 scripts/
   generate-blog-post.md - Claude Code 用記事生成プロンプト
@@ -57,6 +57,7 @@ scripts/
 - GitHub Secrets: CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID 設定済み
 
 ## Update Log
+- 2026-12-10: トップの Career を会社ごとの一覧から2行の要約に変更（大手SIer 約5年 / コンサル（IT中心）約8年）。データは `src/data/careerOverview.ts`、年数は開始年から計算（ビルド時点の年）、年次（20xx）は表示しない。フル版（/portfolio-x7k2 の CareerDetailed）は `career.ts` のまま変更なし。`career.ts` の summary はどのページからも使われなくなった
 - 2026-07-07: Footer に Last updated 表記追加（Footer.astro の `LAST_UPDATED` 定数、**経歴・スキル内容を見直した時に手動更新**。ビルド日時の自動挿入は内容鮮度と乖離するため不採用）
 - 2026-06-11: main push での自動デプロイ追加（GitHub Actions + wrangler-action、Secrets 設定済み）。generate-blog-post.yml 削除（ブログ休止中・APIキー未設定でエラーが積み重なっていた）
 - 2026-06-11: Notion職務経歴DBとの全件突合レビュー反映。Anaplan を BCI期から除去（事実誤り、実際はPwC期2023年）、人事KPIダッシュボードを BI環境→Anaplan環境に修正、送金チームをサブリーダー実態（レビュー・テスト推進）に修正、直近の官公庁業務標準化・制度DX支援を追加、RPA導入→RPA活用支援、scikit-learn/AWS 削除（業務裏付けなし・ユーザー判断）。匿名化漏れ・期間・業界リスト9件は検証済み問題なし
