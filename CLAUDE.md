@@ -47,7 +47,8 @@ scripts/
 - `Contact.astro` ファイル自体は残置しているがどのページからも import していない
 
 ## Privacy / Anonymization
-- 所属企業名はぼかして記載（日系大手SIer / ITコンサルティング企業 / 外資系大手総合コンサルティングファーム）
+- 所属企業名はぼかして記載（日系大手SIer / ITコンサルティング企業 / 外資系大手総合コンサルティングファーム / 国内コンサルティングファーム）
+- 現職は社名・業界・顧客を書かない（「大規模システム更改プロジェクト」まで）
 - 顧客名・プロジェクト固有名は記載しない
 
 ## Deploy
@@ -57,6 +58,7 @@ scripts/
 - GitHub Secrets: CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID 設定済み
 
 ## Update Log
+- 2026-12-10: 経歴に結果の一行を追加。現職（2026 - Present、国内コンサルティングファーム / PMO）を追加し前職を 2020 - 2026 に、官公庁DX支援の「現在進行中」を削除。各社の代表実績を Career の summary 末尾と CareerDetailed の highlights に反映。About に働き方の一文を追加。Last updated を 2026.12 に更新
 - 2026-07-07: Footer に Last updated 表記追加（Footer.astro の `LAST_UPDATED` 定数、**経歴・スキル内容を見直した時に手動更新**。ビルド日時の自動挿入は内容鮮度と乖離するため不採用）
 - 2026-06-11: main push での自動デプロイ追加（GitHub Actions + wrangler-action、Secrets 設定済み）。generate-blog-post.yml 削除（ブログ休止中・APIキー未設定でエラーが積み重なっていた）
 - 2026-06-11: Notion職務経歴DBとの全件突合レビュー反映。Anaplan を BCI期から除去（事実誤り、実際はPwC期2023年）、人事KPIダッシュボードを BI環境→Anaplan環境に修正、送金チームをサブリーダー実態（レビュー・テスト推進）に修正、直近の官公庁業務標準化・制度DX支援を追加、RPA導入→RPA活用支援、scikit-learn/AWS 削除（業務裏付けなし・ユーザー判断）。匿名化漏れ・期間・業界リスト9件は検証済み問題なし
